@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canal Jesus-Guia | Conteúdo Exclusivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="https://img.icons8.com/ios-filled/50/000000/cross.png" type="image/png">
+    
+    <style>
+        /* Variáveis CSS para Cores */
+        :root {
+            --primary-color: #007bff; /* Azul vibrante */
+            --secondary-color: #ffc107; /* Amarelo/Dourado */
+            --background-light: #f8f9fa; /* Fundo muito claro */
+            --text-dark: #343a40; /* Texto escuro */
+            --text-medium: #6c757d; /* Texto médio */
+            --red-youtube: #ff0000;
+            --pink-instagram: #c13584;
+            --black-tiktok: #000000;
+        }
+
+        /* Estilos Base */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 700px; /* Reduzi a largura máxima para um visual mais contido */
+            padding: 30px; /* Mais padding interno */
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Sombra mais suave */
+        }
+
+        /* Cabeçalho Principal */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 6px solid var(--secondary-color); /* Borda dourada */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Sombra na imagem */
+        }
+        h1 {
+            font-family: 'Playfair Display', serif; /* Fonte mais elegante para o título */
+            font-size: 2.8em;
+            margin: 0 0 8px 0;
+            color: var(--primary-color); /* Cor principal */
+        }
+        .tagline {
+            color: var(--text-medium);
+            font-size: 1.1em;
+            font-weight: 300;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        /* Seção de Links (Botões) */
+        .links-section {
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            padding: 18px; /* Mais padding */
+            margin: 15px 0;
+            border-radius: 8px; /* Cantos mais arredondados */
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Transições suaves */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra mais proeminente */
+        }
+        .link-button:hover {
+            transform: translateY(-3px); /* Efeito de elevação */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Sombra maior no hover */
+        }
+        .link-button svg { /* Estilo para ícones SVG dentro dos botões (se for usar) */
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+        /* Cores dos botões de redes sociais (mantidas, mas usando variáveis) */
+        .youtube-btn { background-color: var(--red-youtube); }
+        .instagram-btn { background-color: var(--pink-instagram); }
+        .tiktok-btn { background-color: var(--black-tiktok); }
+        .website-btn { background-color: var(--primary-color); } /* Exemplo de botão extra */
+
+        /* Destaque de Vídeo (embed) */
+        .video-highlight {
+            padding: 30px 0;
+            text-align: center;
+        }
+        .video-highlight h2 {
+            font-family: 'Playfair Display', serif; /* Mesma fonte do h1 */
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.8em;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 10px; /* Cantos arredondados no vídeo */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-highlight p {
+            margin-top: 20px;
+            color: var(--text-medium);
+            font-size: 0.95em;
+        }
+        
+        /* Seção de Playlists/Rodapé */
+        .footer-section {
+            padding: 30px 0 10px 0;
+            text-align: center;
+            margin-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.5em;
+        }
+        .playlist-link {
+            display: inline-block;
+            margin: 8px 12px;
+            padding: 12px 25px;
+            border: 1px solid var(--primary-color); /* Borda com cor principal */
+            border-radius: 25px; /* Botões de playlist mais arredondados */
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+        .playlist-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <header class="header">
+            <img src="jjj.jpeg" art="jesus">
+            
+            <h1>@jesus_guia</h1> 
+            <p class="tagline">Seu guia para **Fé, Esperança e Espiritualidade**. <br>Novo vídeo toda **Quarta-feira**!</p>
+        </header>
+
+        <section class="links-section">
+            <a href="https://youtube.com/@wilson_0_0_7" class="link-button youtube-btn" target="_blank">
+                ▶️ INSCREVER-SE NO YOUTUBE
+            </a>
+            
+            <a href="https://www.tiktok.com/@_wilson_007" class="link-button tiktok-btn" target="_blank">
+                🎶 Siga no TikTok
+            </a>
+            
+            <a href="https://instagram.com/jesus_guia" class="link-button instagram-btn" target="_blank">
+                📸 Siga no Instagram
+            </a>
+             </section>
+
+        <section class="video-highlight">
+            <h2>ÚLTIMO VÍDEO LANÇADO: Jesus filho de davi</h2>
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/TvZkO-hz33k?autoplay=0&rel=0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <p style="margin-top: 15px;">Assista à nossa mais recente mensagem clicando no player acima!</p>
+        </section>
+
+        <section class="footer-section">
+            <h3>Playlists Essenciais</h3>
+            <a href="URL_DA_SUA_PLAYLIST_PRINCIPAL" class="playlist-link" target="_blank">Playlist Principal</a>
+            <a href="URL_DA_SUA_SEGUNDA_PLAYLIST" class="playlist-link" target="_blank">Estudos Bíblicos</a>
+            <a href="URL_DA_SUA_TERCEIRA_PLAYLIST" class="playlist-link" target="_blank">Orações e Reflexões</a>
+        </section>
+
+    </div>
+</body>
+</html>
